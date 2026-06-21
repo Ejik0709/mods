@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="limitedbackpacks"
+version="1.0.0"
+displayName="Limited Backpacks"
+authors="Username"
+description="Limits the number of backpacks a player can carry."
+
+[[dependencies.limitedbackpacks]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.limitedbackpacks]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20,1.21]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.limitedbackpacks]]
+    modId="sophisticatedbackpacks"
+    versionRange="[3.20.0,)"
+    mandatory=true
+    ordering="NONE"
+    side="BOTH"

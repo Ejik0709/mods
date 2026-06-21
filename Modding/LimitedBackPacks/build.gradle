@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'maven-publish'
+}
+
+version = '1.0.0'
+group = 'ru.username.limitedbackpacks'
+archivesBaseName = 'limitedbackpacks'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+sourceSets.main.resources { srcDir 'src/main/resources' }
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 1. База Forge + Minecraft из локального кэша
+    implementation fileTree(dir: 'C:/Modding/.gradle_home/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.2.0_mapped_official_1.20.1', include: ['*.jar'])
+    
+    // 2. Внутренние библиотеки событий, лоадера, FML-классов и текста из кэша
+    implementation fileTree(dir: 'C:/Modding/.gradle_home/caches/modules-2/files-2.1/net.minecraftforge', include: ['**/*.jar'])
+    implementation fileTree(dir: 'C:/Modding/.gradle_home/caches/modules-2/files-2.1/net.minecraftforge.eventbus', include: ['**/*.jar'])
+    implementation fileTree(dir: 'C:/Modding/.gradle_home/caches/modules-2/files-2.1/cpw.mods', include: ['**/*.jar'])
+    implementation fileTree(dir: 'C:/Modding/.gradle_home/caches/modules-2/files-2.1/com.mojang', include: ['**/*.jar'])
+
+    // 3. Автоматическое подключение ВСЕХ модов и библиотек напрямую из папки libs
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+}
+
+// Финальная сборка и манифест мода
+tasks.named('jar', Jar) {
+    manifest {
+        attributes([
+            "Specification-Title"     : "limitedbackpacks",
+            "Specification-Vendor"    : "Username",
+            "Specification-Version"   : "1",
+            "Implementation-Title"    : project.name,
+            "Implementation-Version"  : project.version,
+            "Implementation-Vendor"   : "Username",
+            "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
+
+// Прямая и безопасная обработка дубликатов для любой версии Gradle
+tasks.withType(ProcessResources).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
